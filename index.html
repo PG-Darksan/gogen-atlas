@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>語源アトラス (Gogen Atlas) — 言葉のルーツと変遷を旅する総合語源図鑑</title>
+    <meta
+      name="description"
+      content="日常の日本語・慣用句・外来語・神話・歴史・世界の言葉まで、言葉が生まれた背景と意味の変遷をタイムラインでわかりやすく辿れる総合語源図鑑Webサイト。語源クイズ・しおり・検索対応。"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('gogen-atlas:theme');
+          var theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="#top" class="brand" id="brand-home-link" aria-label="語源アトラス トップへ">
+            <span class="brand-seal" aria-hidden="true">源</span>
+            <span class="brand-titles">
+              <span class="brand-title">語源アトラス</span>
+              <span class="brand-en">Gogen Atlas</span>
+            </span>
+          </a>
+
+          <div class="header-actions">
+            <div class="read-meter" id="read-meter" title="詳細を読んだ言葉の進捗">
+              <span class="read-meter-label">読了</span>
+              <strong id="read-count-text">0 / 0</strong>
+              <span class="read-meter-bar" aria-hidden="true">
+                <span class="read-meter-fill" id="read-meter-fill"></span>
+              </span>
+            </div>
+
+            <button type="button" class="btn btn-secondary" id="open-quiz-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <path d="M12 17h.01"></path>
+              </svg>
+              <span>語源クイズ</span>
+            </button>
+
+            <button type="button" class="btn btn-secondary" id="random-word-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+              <span class="hide-sm">偶然の1語</span>
+            </button>
+
+            <button type="button" class="btn btn-primary" id="open-add-modal-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span class="hide-sm">語源を記録</span>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-secondary btn-icon"
+              id="theme-toggle-btn"
+              aria-label="テーマを切り替え"
+              title="ライト / ダーク切替"
+            >
+              <span id="theme-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero-section" id="top" aria-label="語源検索と今日の注目語源">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-heading">ことばの奥にある、<br />歴史と旅路をひらく。</h1>
+            <p class="hero-lead">
+              日常の日本語・慣用句・外来語・神話や科学史由来の言葉まで、全
+              <span class="mono-num" id="total-words-inline">56</span>
+              語の成り立ちと意味の変遷を収録。定説・諸説の違いまで丁寧に辿れる語源図鑑です。
+            </p>
+
+            <div class="search-wrap">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="word-search-input" class="sr-only">言葉・よみがな・由来言語で検索</label>
+              <input
+                id="word-search-input"
+                class="search-input"
+                type="search"
+                placeholder="言葉・よみがな・ルーツ言語で検索（例: ありがとう、ラテン語、歌舞伎、ギリシャ神話）"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <div class="search-right">
+                <button
+                  type="button"
+                  id="search-clear-btn"
+                  class="search-clear-btn"
+                  hidden
+                  aria-label="検索語をクリア"
+                >
+                  ×
+                </button>
+                <kbd class="kbd-hint" id="search-kbd-hint" aria-hidden="true">/</kbd>
+              </div>
+            </div>
+
+            <div class="quick-tags" aria-label="人気のキーワード">
+              <span class="quick-tags-label">注目の切り口：</span>
+              <button type="button" class="quick-tag" data-quick-search="ラテン語">ラテン語由来</button>
+              <button type="button" class="quick-tag" data-quick-search="ポルトガル語">ポルトガル語</button>
+              <button type="button" class="quick-tag" data-quick-search="歌舞伎">歌舞伎・江戸文化</button>
+              <button type="button" class="quick-tag" data-quick-search="ギリシャ神話">ギリシャ神話</button>
+              <button type="button" class="quick-tag" data-quick-search="女房詞">女房詞</button>
+              <button type="button" class="quick-tag" data-quick-search="故事">中国故事</button>
+            </div>
+          </div>
+
+          <aside class="spotlight-card" id="spotlight-card" aria-label="今日のひとこと語源">
+            <!-- Populated dynamically by app.js -->
+          </aside>
+        </div>
+      </section>
+
+      <section class="filter-bar" aria-label="カテゴリと絞り込み">
+        <div class="container">
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="語源カテゴリ">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="controls-row">
+            <div class="filters-group">
+              <label class="select-field" for="origin-filter">
+                <span>ルーツ</span>
+                <select id="origin-filter" class="select-input">
+                  <option value="all">すべての地域・言語</option>
+                  <option value="japanese">日本古語・江戸文化</option>
+                  <option value="chinese">漢籍・中国古典</option>
+                  <option value="classical">ギリシャ・ラテン・聖書</option>
+                  <option value="europe">欧州諸語（独・葡・蘭・英仏露）</option>
+                  <option value="world">アジア・中東・中南米</option>
+                </select>
+              </label>
+
+              <label class="select-field" for="certainty-filter">
+                <span>学説</span>
+                <select id="certainty-filter" class="select-input">
+                  <option value="all">すべて</option>
+                  <option value="established">定説</option>
+                  <option value="likely">有力説</option>
+                  <option value="debated">諸説あり</option>
+                </select>
+              </label>
+
+              <label class="select-field" for="collection-filter">
+                <span>表示</span>
+                <select id="collection-filter" class="select-input">
+                  <option value="all">すべて</option>
+                  <option value="bookmarked">しおり（お気に入り）</option>
+                  <option value="unread">まだ読んでいない</option>
+                  <option value="read">読了済み</option>
+                </select>
+              </label>
+
+              <label class="select-field" for="sort-select">
+                <span>並び順</span>
+                <select id="sort-select" class="select-input">
+                  <option value="featured">おすすめ順</option>
+                  <option value="kana">五十音順</option>
+                  <option value="surprise">意外度が高い順</option>
+                </select>
+              </label>
+
+              <button type="button" class="btn btn-ghost" id="reset-filters-btn" hidden>
+                条件をリセット
+              </button>
+            </div>
+
+            <div class="result-meta" aria-live="polite">
+              <strong id="visible-count">0</strong> 語を表示
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main class="catalog-main">
+        <div class="container">
+          <div class="word-grid" id="word-grid"></div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <h2>条件に合う言葉が見つかりませんでした</h2>
+            <p>検索語やフィルタ条件を緩めるか、「語源を記録」から気になった言葉を自分だけの図鑑に追加できます。</p>
+            <div class="empty-actions">
+              <button type="button" class="btn btn-secondary" id="empty-reset-btn">
+                フィルタを解除する
+              </button>
+              <button type="button" class="btn btn-primary" id="empty-add-btn">
+                この言葉の語源を記録する
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div>
+            <strong>語源アトラス (Gogen Atlas)</strong> — 語源には複数の学説が存在する語もあります。各項目に「定説」「有力説」「諸説あり」を明記しています。
+          </div>
+          <div class="footer-links">
+            <a
+              href="https://github.com/PG-Darksan/gogen-atlas"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub Repository
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Detail Reader Modal -->
+    <div class="modal-backdrop" id="detail-modal-backdrop" hidden>
+      <article
+        class="modal-sheet reader-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="reader-word-title"
+        id="detail-modal-content"
+      ></article>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div class="modal-backdrop" id="quiz-modal-backdrop" hidden>
+      <section
+        class="modal-sheet quiz-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="quiz-modal-title"
+        id="quiz-modal-content"
+      ></section>
+    </div>
+
+    <!-- Custom Word Modal -->
+    <div class="modal-backdrop" id="add-modal-backdrop" hidden>
+      <section
+        class="modal-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="add-modal-title"
+      >
+        <div class="modal-header">
+          <div>
+            <h2 id="add-modal-title" class="modal-title">自分だけの語源メモを追加</h2>
+            <p class="modal-subtitle">調べた言葉の由来を図鑑に追加して、このブラウザに保存できます。</p>
+          </div>
+          <button type="button" class="icon-btn" id="close-add-modal-btn" aria-label="閉じる">×</button>
+        </div>
+
+        <form id="add-word-form" class="form-stack">
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="custom-word-input" class="field-label">言葉（見出し語）*</label>
+              <input id="custom-word-input" class="field-input" type="text" placeholder="例: すみません" required />
+            </div>
+            <div class="form-field">
+              <label for="custom-reading-input" class="field-label">よみがな *</label>
+              <input id="custom-reading-input" class="field-input" type="text" placeholder="例: すみません" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="custom-category-select" class="field-label">カテゴリ</label>
+              <select id="custom-category-select" class="field-input">
+                <option value="daily">日常の日本語</option>
+                <option value="idiom">慣用句・ことわざ</option>
+                <option value="loanword">外来語・カタカナ語</option>
+                <option value="myth">神話・聖書・古典</option>
+                <option value="history">歴史・科学・技術</option>
+                <option value="world">世界のことば</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="custom-origin-select" class="field-label">ルーツ地域・言語</label>
+              <select id="custom-origin-select" class="field-input">
+                <option value="japanese">日本古語・江戸文化</option>
+                <option value="chinese">漢籍・中国古典</option>
+                <option value="classical">ギリシャ・ラテン・聖書</option>
+                <option value="europe">欧州諸語</option>
+                <option value="world">アジア・中東・中南米</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="custom-root-input" class="field-label">元の言葉・語源キーワード *</label>
+            <input id="custom-root-input" class="field-input" type="text" placeholder="例: 心が「澄む（すむ）」の打ち消し" required />
+          </div>
+
+          <div class="form-field">
+            <label for="custom-summary-input" class="field-label">ひとこと要約 *</label>
+            <input id="custom-summary-input" class="field-input" type="text" placeholder="例: 気が済まない・申し訳なくて心が晴れ渡らない気持ちから" required />
+          </div>
+
+          <div class="form-field">
+            <label for="custom-story-input" class="field-label">詳しい解説（任意）</label>
+            <textarea id="custom-story-input" class="field-input" rows="3" placeholder="背景や豆知識を自由に記録できます"></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="custom-steps-input" class="field-label">変遷ステップ（`>` で区切って入力・任意）</label>
+            <input
+              id="custom-steps-input"
+              class="field-input"
+              type="text"
+              placeholder="例: 澄む（心が晴れる） > 済まぬ（気が晴れない） > すみません（謝罪・感謝）"
+            />
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ghost" id="cancel-add-modal-btn">キャンセル</button>
+            <button type="submit" class="btn btn-primary" id="submit-custom-word-btn">図鑑に追加する</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="toast-host" id="toast-host" role="status" aria-live="polite"></div>
+
+    <script defer src="./js/data.js"></script>
+    <script defer src="./js/app.js"></script>
+  </body>
+</html>
